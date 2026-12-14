@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎁 Tienes un regalo sin abrir</title>
+<meta property="og:title" content="🎁 Alguien te dejó un regalo de Navidad">
+<meta property="og:description" content="Tienes 1 regalo sin abrir. Tócalo para ver qué es ✨">
+<meta property="og:image" content="https://arkot-t.github.io/Navidad/portada.png">
+<meta property="og:url" content="https://arkot-t.github.io/Navidad/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c4233b">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;font-family:'Nunito',sans-serif;color:#fff;background:radial-gradient(circle at 50% 45%,#24628a,#07132a 70%)}
+#inicio{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;box-sizing:border-box;cursor:pointer}
+.aviso{padding:7px 16px;border-radius:30px;background:#e8324a;font-weight:800;font-size:14px;animation:latido 1.2s infinite}
+h1{margin:18px 0 0;font:700 clamp(36px,10vw,62px)/1.05 'Mountains of Christmas',cursive;color:#ffe59a;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+.caja{position:relative;margin:34px 0;width:min(56vw,230px)}
+.caja::before{content:"";position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,94,.55),transparent 65%);animation:latido 1.6s infinite}
+.regalo{position:relative;display:block;width:100%;animation:sacudir 2s infinite}
+.tapa{animation:asomar 2s infinite}
+@keyframes sacudir{0%,55%,100%{transform:rotate(0)}60%,70%,80%{transform:rotate(-7deg)}65%,75%,85%{transform:rotate(7deg)}}
+@keyframes asomar{0%,55%,90%,100%{transform:translateY(0)}65%,80%{transform:translateY(-7px)}}
+@keyframes latido{50%{transform:scale(1.08)}}
+button{border:0;border-radius:40px;padding:16px 44px;font:800 20px 'Nunito',sans-serif;color:#4a2b00;cursor:pointer;background:linear-gradient(#ffe27a,#f2ab1f);box-shadow:0 6px 0 #a96f05,0 10px 30px rgba(255,200,60,.45);animation:latido 1.2s infinite}
+p{opacity:.75;font-size:14px;margin:18px 0 0}
+.copo{position:absolute;top:-30px;opacity:.7;pointer-events:none;animation:caer linear infinite}
+@keyframes caer{to{transform:translate(40px,110vh) rotate(360deg)}}
+#sorpresa{position:fixed;inset:0;z-index:3;display:none;width:100%;height:100%;object-fit:cover;background:#000}
+</style>
+</head>
+<body>
+<main id="inicio">
+  <span class="aviso">🔔 1 regalo sin abrir</span>
+  <h1>Alguien te dejó<br>un regalo</h1>
+  <div class="caja"><svg class="regalo" viewBox="0 0 120 120">
+<g class="tapa"><path d="M60 34C25 36 24 6 42 12S60 34 60 34C60 34 60 18 78 12S95 36 60 34Z" fill="#ffd45e" stroke="#e3a21a" stroke-width="2"/>
+<rect x="12" y="34" width="96" height="21" rx="5" fill="#ef4a5f"/><rect x="51" y="34" width="18" height="21" fill="#ffd45e"/></g>
+<rect x="19" y="56" width="82" height="58" rx="5" fill="#c4233b"/><rect x="51" y="56" width="18" height="58" fill="#f2b632"/></svg></div>
+  <button>🎁 Abrir ahora</button>
+  <p>Sube el volumen para escuchar tu mensaje 🔊</p>
+</main>
+<video id="sorpresa" src="regalo.mp4" loop preload="auto" playsinline></video>
+<script>
+const inicio = document.getElementById("inicio");
+const video = document.getElementById("sorpresa");
+const CLAVE = "n625b4229829262e4/visitas";
+
+function contar(){
+  try { if (localStorage.getItem(CLAVE)) return; } catch (e) {}
+  fetch("https://abacus.jasoncameron.dev/hit/" + CLAVE, {keepalive:true})
+    .then(r => { if (r.ok) try { localStorage.setItem(CLAVE, "1"); } catch (e) {} })
+    .catch(() => {});
+}
+
+inicio.addEventListener("click", () => {
+  inicio.style.display = "none";
+  video.style.display = "block";
+  video.play();
+  contar();
+}, {once:true});
+
+for (let i = 0; i < 40; i++){
+  const c = document.createElement("span");
+  c.className = "copo"; c.textContent = "❄";
+  c.style.left = Math.random()*100 + "vw";
+  c.style.fontSize = 8 + Math.random()*18 + "px";
+  c.style.animationDuration = 6 + Math.random()*8 + "s";
+  c.style.animationDelay = -Math.random()*14 + "s";
+  document.body.append(c);
+}
+</script>
+</body>
+</html>
